@@ -223,7 +223,7 @@
             <img src="./anderson-profile.jpg" alt="Portrait of Anderson" width="144" height="144" class="mx-auto mb-6 h-32 w-32 rounded-2xl object-cover ring-2 ring-orange-400/70 shadow-lg shadow-orange-500/30 md:h-36 md:w-36">
             <div class="eyebrow mb-7 inline-flex items-center gap-2 rounded-full border border-orange-200/10 bg-white/[.035] px-4 py-2">
               <span class="status-dot" aria-hidden="true"></span>
-              Building resilient open-source security in Nigeria
+              Building resilient open-source security in Nigeria and globally
             </div>
             <p class="mb-3 text-sm font-semibold tracking-[.22em] text-zinc-400 uppercase">Anderson <span class="text-zinc-600">·</span> Nigeria</p>
             <h1 class="text-balance text-5xl font-extrabold leading-[1.04] tracking-[-.055em] sm:text-7xl lg:text-[5.8rem]">
@@ -654,12 +654,6 @@
       const context = canvas.getContext("2d", { alpha: true });
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const colors = ["220, 38, 38", "249, 115, 22", "253, 224, 71"];
-      const communityNodes = [
-        { label: "Early-Stage Startups", icon: "rocket", x: .13, y: .34, phase: .4 },
-        { label: "Small Clinics", icon: "medical", x: .38, y: .68, phase: 2.1 },
-        { label: "Tenants' Unions", icon: "home", x: .62, y: .34, phase: 3.8 },
-        { label: "Community Open Source", icon: "network", x: .87, y: .68, phase: 5.2 }
-      ];
       let width = 0;
       let height = 0;
       let particles = [];
@@ -683,24 +677,10 @@
         radius: .55 + Math.random() * 1.65,
         speed: .22 + Math.random() * .72,
         drift: (Math.random() - .5) * .38,
-        vx: 0,
-        vy: 0,
         alpha: .2 + Math.random() * .65,
         color: colors[Math.floor(Math.random() * colors.length)],
         phase: Math.random() * Math.PI * 2,
         flicker: .012 + Math.random() * .03
-      });
-
-      const getNodePositions = (time) => communityNodes.map((node, index) => {
-        const mobile = width < 720;
-        const mobileX = [.25, .75, .25, .75][index];
-        const mobileY = [.28, .32, .72, .68][index];
-        return {
-          ...node,
-          x: width * (mobile ? mobileX : node.x) + Math.sin(time * .00022 + node.phase) * 8,
-          y: height * (mobile ? mobileY : node.y) + Math.cos(time * .00018 + node.phase) * 10,
-          radius: 39
-        };
       });
 
       const drawWatermark = (time) => {
@@ -724,130 +704,16 @@
         context.restore();
       };
 
-      const drawCommunityNode = (node) => {
-        context.save();
-        context.translate(node.x, node.y);
-        context.lineCap = "round";
-        context.lineJoin = "round";
-        context.strokeStyle = "rgba(255, 190, 140, .48)";
-        context.lineWidth = 1.5;
-
-        context.beginPath();
-        context.arc(0, 0, node.radius, 0, Math.PI * 2);
-        context.strokeStyle = "rgba(249, 115, 22, 0.28)";
-        context.shadowColor = "rgba(249, 115, 22, 0.28)";
-        context.shadowBlur = 16;
-        context.stroke();
-        context.shadowBlur = 0;
-
-        context.beginPath();
-        context.moveTo(0, -23);
-        context.lineTo(18, -16);
-        context.lineTo(16, 5);
-        context.quadraticCurveTo(13, 16, 0, 22);
-        context.quadraticCurveTo(-13, 16, -16, 5);
-        context.lineTo(-18, -16);
-        context.closePath();
-        context.strokeStyle = "rgba(255, 190, 140, .48)";
-        context.stroke();
-
-        context.beginPath();
-        context.strokeStyle = "rgba(255, 218, 180, .62)";
-        context.lineWidth = 1.7;
-        if (node.icon === "rocket") {
-          context.moveTo(-5, 6);
-          context.lineTo(-5, -5);
-          context.quadraticCurveTo(0, -14, 5, -5);
-          context.lineTo(5, 6);
-          context.lineTo(0, 10);
-          context.closePath();
-          context.moveTo(-5, 0);
-          context.lineTo(-10, 5);
-          context.moveTo(5, 0);
-          context.lineTo(10, 5);
-          context.moveTo(-2, 11);
-          context.lineTo(0, 15);
-          context.lineTo(2, 11);
-          context.stroke();
-          context.beginPath();
-          context.arc(0, -4, 1.5, 0, Math.PI * 2);
-          context.stroke();
-        } else if (node.icon === "medical") {
-          context.moveTo(0, -10);
-          context.lineTo(0, 10);
-          context.moveTo(-10, 0);
-          context.lineTo(10, 0);
-          context.lineWidth = 3;
-          context.stroke();
-        } else if (node.icon === "home") {
-          context.moveTo(-12, -1);
-          context.lineTo(0, -11);
-          context.lineTo(12, -1);
-          context.lineTo(9, -1);
-          context.lineTo(9, 9);
-          context.lineTo(-9, 9);
-          context.lineTo(-9, -1);
-          context.stroke();
-          context.beginPath();
-          context.arc(0, -3, 2, 0, Math.PI * 2);
-          context.arc(-5, 1, 1.5, 0, Math.PI * 2);
-          context.arc(5, 1, 1.5, 0, Math.PI * 2);
-          context.stroke();
-        } else {
-          context.moveTo(-7, -7);
-          context.lineTo(5, 0);
-          context.lineTo(-7, 7);
-          context.moveTo(5, 0);
-          context.lineTo(9, -7);
-          context.stroke();
-          for (const [x, y] of [[-8, -8], [-8, 8], [6, 0], [10, -8]]) {
-            context.beginPath();
-            context.arc(x, y, 2, 0, Math.PI * 2);
-            context.stroke();
-          }
-        }
-
-        context.fillStyle = "rgba(255, 190, 140, .42)";
-        context.font = "500 9px 'DM Mono', ui-monospace, monospace";
-        context.textAlign = "center";
-        context.textBaseline = "top";
-        context.fillText(node.label, 0, node.radius + 11, 150);
-        context.restore();
-      };
-
-      const deflectParticle = (particle, nodes) => {
-        for (const node of nodes) {
-          const dx = particle.x - node.x;
-          const dy = particle.y - node.y;
-          const distance = Math.hypot(dx, dy);
-          const safeDistance = node.radius + particle.radius + 2;
-          if (distance < safeDistance) {
-            const nx = distance > 0 ? dx / distance : (particle.drift < 0 ? -1 : 1);
-            const ny = distance > 0 ? dy / distance : 0;
-            particle.x = node.x + nx * safeDistance;
-            particle.y = node.y + ny * safeDistance;
-            particle.vx = nx * .9;
-            particle.vy = ny * .9;
-            break;
-          }
-        }
-      };
-
       const draw = (time = performance.now()) => {
         context.clearRect(0, 0, width, height);
         drawWatermark(time);
-        const nodes = getNodePositions(time);
-        nodes.forEach(drawCommunityNode);
         for (const particle of particles) {
-          particle.y += particle.vy - particle.speed;
-          particle.x += particle.vx + particle.drift + Math.sin(particle.phase) * .18;
-          particle.vx *= .94;
-          particle.vy *= .94;
+          particle.y -= particle.speed;
+          particle.x += particle.drift + Math.sin(particle.phase) * .18;
           particle.phase += particle.flicker;
           if (particle.y < -15 || particle.x < -12 || particle.x > width + 12) {
             Object.assign(particle, createParticle());
           }
-          deflectParticle(particle, nodes);
           const pulse = .65 + Math.sin(particle.phase) * .35;
           const alpha = particle.alpha * pulse;
           context.beginPath();
