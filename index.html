@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07060a">
+  <meta name="description" content="Anderson is a systems architect and open-source security builder in Nigeria. Meet Revivor: a local-first security and session-continuity project.">
+  <title>Anderson — Revivor | Systems Architect & Open-Source Security Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ember: "#ff7a36",
+            gold: "#ffc46b",
+            obsidian: "#07060a",
+            panel: "#111015"
+          },
+          fontFamily: {
+            sans: ["Manrope", "ui-sans-serif", "system-ui"],
+            mono: ["DM Mono", "ui-monospace", "monospace"]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --obsidian: #07060a;
+      --ember: #ff7a36;
+      --gold: #ffc46b;
+      --muted: #a6a0ad;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 50% -18%, rgba(116, 52, 33, .24), transparent 46rem),
+        radial-gradient(ellipse at 88% 42%, rgba(75, 35, 40, .12), transparent 36rem),
+        var(--obsidian);
+      color: #f7f3f5;
+      font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    ::selection { background: rgba(255, 122, 54, .38); color: white; }
+    a { -webkit-tap-highlight-color: transparent; }
+    #embers {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: .76;
+    }
+    .page { position: relative; z-index: 1; }
+    .glass {
+      background: linear-gradient(145deg, rgba(26, 23, 31, .82), rgba(15, 13, 19, .72));
+      border: 1px solid rgba(255, 255, 255, .09);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, .28), inset 0 1px rgba(255,255,255,.035);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .eyebrow {
+      color: #ffb677;
+      font: 500 .72rem/1.5 "DM Mono", ui-monospace, monospace;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .ember-text {
+      color: transparent;
+      background: linear-gradient(100deg, #ffe2a0 4%, #ff9a54 48%, #f15c42 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+    .hero-glow {
+      position: absolute;
+      width: min(76vw, 780px);
+      aspect-ratio: 1;
+      left: 50%;
+      top: 4rem;
+      transform: translateX(-50%);
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(199, 74, 34, .16), rgba(106, 39, 38, .07) 36%, transparent 68%);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+    .metric {
+      background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+      border: 1px solid rgba(255,255,255,.08);
+    }
+    .metric:hover, .stage:hover, .month-card:hover {
+      border-color: rgba(255, 154, 84, .34);
+      transform: translateY(-2px);
+    }
+    .metric, .stage, .month-card { transition: border-color .25s ease, transform .25s ease; }
+    .stage-number {
+      color: #ffad68;
+      font: 500 .76rem "DM Mono", ui-monospace, monospace;
+      letter-spacing: .08em;
+    }
+    .stage-icon {
+      display: grid;
+      place-items: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid rgba(255, 148, 83, .25);
+      border-radius: .8rem;
+      background: rgba(255, 122, 54, .08);
+      color: #ffac68;
+    }
+    .roadmap-quarter {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 2.5rem;
+      margin-top: 2.5rem;
+    }
+    .month-card {
+      border: 1px solid rgba(255,255,255,.085);
+      background: linear-gradient(155deg, rgba(23,21,28,.91), rgba(13,12,16,.91));
+      box-shadow: 0 18px 55px rgba(0,0,0,.2);
+    }
+    .month-card h4 { text-wrap: pretty; }
+    .month-card ul { list-style: none; padding: 0; margin: 1rem 0 0; }
+    .month-card li {
+      position: relative;
+      padding-left: 1rem;
+      margin-top: .72rem;
+      color: #c7c1cc;
+      font-size: .9rem;
+      line-height: 1.75;
+    }
+    .month-card li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: .68rem;
+      width: .32rem;
+      height: .32rem;
+      border-radius: 50%;
+      background: #ff8a4c;
+      box-shadow: 0 0 11px rgba(255, 122, 54, .65);
+    }
+    .exit-gate {
+      border-left: 2px solid rgba(255, 153, 89, .65);
+      background: rgba(255, 122, 54, .055);
+      color: #ead9ca;
+    }
+    .video-frame {
+      position: relative;
+      isolation: isolate;
+      background: linear-gradient(135deg, rgba(255, 148, 83, .35), rgba(99, 44, 49, .15), rgba(255, 196, 107, .22));
+      box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 25px 85px rgba(244, 94, 58, .12);
+    }
+    .video-frame::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(255, 196, 107, .8), rgba(255, 92, 63, .22), rgba(255, 196, 107, .5));
+      filter: blur(18px);
+      opacity: .3;
+    }
+    .dashboard-frame {
+      background: linear-gradient(145deg, rgba(255, 196, 107, .32), rgba(255, 103, 65, .12), rgba(255,255,255,.09));
+      box-shadow: 0 0 65px rgba(255, 116, 62, .13);
+    }
+    .dashboard-frame img { display: block; width: 100%; height: auto; }
+    .status-dot {
+      width: .45rem;
+      height: .45rem;
+      display: inline-block;
+      border-radius: 9999px;
+      background: #ff9a54;
+      box-shadow: 0 0 12px rgba(255, 122, 54, .85);
+    }
+    .nav-blur {
+      background: rgba(7, 6, 10, .72);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      #embers { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="embers" aria-hidden="true"></canvas>
+  <div class="page">
+    <header class="nav-blur fixed inset-x-0 top-0 z-30">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8" aria-label="Main navigation">
+        <a href="#top" class="flex items-center gap-2.5 text-sm font-extrabold tracking-tight text-white">
+          <span class="grid h-8 w-8 place-items-center rounded-lg border border-orange-300/20 bg-orange-400/10 text-orange-200" aria-hidden="true">R</span>
+          REVIVOR<span class="font-mono text-[10px] font-normal text-zinc-500">/ PORTFOLIO</span>
+        </a>
+        <div class="hidden items-center gap-7 text-xs font-semibold text-zinc-400 md:flex">
+          <a class="transition hover:text-white" href="#architecture">Architecture</a>
+          <a class="transition hover:text-white" href="#demo">Demo</a>
+          <a class="transition hover:text-white" href="#roadmap">Roadmap</a>
+          <a class="transition hover:text-white" href="#about">About</a>
+        </div>
+        <a href="https://github.com/Zezanderson98/revivor" target="_blank" rel="noopener noreferrer" class="rounded-full border border-white/10 px-4 py-2 text-xs font-bold text-zinc-200 transition hover:border-orange-300/40 hover:bg-white/5">
+          View source <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="relative flex min-h-[92vh] items-center overflow-hidden px-5 pb-20 pt-32 sm:px-8">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="relative mx-auto w-full max-w-7xl">
+          <div class="mx-auto max-w-4xl text-center">
+            <div class="eyebrow mb-7 inline-flex items-center gap-2 rounded-full border border-orange-200/10 bg-white/[.035] px-4 py-2">
+              <span class="status-dot" aria-hidden="true"></span>
+              Building resilient open-source security in Nigeria
+            </div>
+            <p class="mb-3 text-sm font-semibold tracking-[.22em] text-zinc-400 uppercase">Anderson <span class="text-zinc-600">·</span> Nigeria</p>
+            <h1 class="text-balance text-5xl font-extrabold leading-[1.04] tracking-[-.055em] sm:text-7xl lg:text-[5.8rem]">
+              Keep the signal.<br><span class="ember-text">Keep the session.</span>
+            </h1>
+            <p class="mx-auto mt-7 max-w-2xl text-lg font-medium leading-8 text-zinc-300 sm:text-xl">
+              Systems Architect &amp; Open-Source Security Builder
+            </p>
+            <p class="mx-auto mt-4 max-w-2xl text-sm leading-7 text-zinc-500 sm:text-base">
+              Revivor explores a local-first way to detect suspicious behavior, contain risk at the edge, and help small teams preserve continuity—without asking them to rewrite their applications.
+            </p>
+            <div class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <a href="https://github.com/Zezanderson98/revivor" target="_blank" rel="noopener noreferrer" class="group inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-orange-300 to-orange-500 px-6 text-sm font-extrabold text-[#1a0c08] shadow-[0_8px_35px_rgba(255,122,54,.22)] transition hover:brightness-110">
+                Explore Revivor on GitHub <span aria-hidden="true" class="transition group-hover:translate-x-1">↗</span>
+              </a>
+              <a href="#demo" class="inline-flex min-h-12 items-center justify-center rounded-full border border-white/10 bg-white/[.035] px-6 text-sm font-bold text-zinc-200 transition hover:border-white/20 hover:bg-white/[.07]">
+                Watch the 90-second demo
+              </a>
+              <a href="#roadmap" class="inline-flex min-h-12 items-center justify-center rounded-full px-5 text-sm font-bold text-zinc-400 transition hover:text-white">
+                Explore the roadmap <span aria-hidden="true" class="ml-2">↓</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            <article class="metric rounded-2xl p-4 sm:p-5">
+              <p class="font-mono text-3xl font-medium tracking-tight text-orange-200 sm:text-4xl">100%</p>
+              <p class="mt-2 text-xs font-bold text-zinc-200 sm:text-sm">Session survival</p>
+              <p class="mt-1 font-mono text-[10px] text-zinc-500">12 / 12 local probes</p>
+            </article>
+            <article class="metric rounded-2xl p-4 sm:p-5">
+              <p class="font-mono text-3xl font-medium tracking-tight text-orange-200 sm:text-4xl">0 lines</p>
+              <p class="mt-2 text-xs font-bold text-zinc-200 sm:text-sm">Target app changes</p>
+              <p class="mt-1 font-mono text-[10px] text-zinc-500">proxy-based integration</p>
+            </article>
+            <article class="metric rounded-2xl p-4 sm:p-5">
+              <p class="font-mono text-3xl font-medium tracking-tight text-orange-200 sm:text-4xl">1 byte</p>
+              <p class="mt-2 text-xs font-bold text-zinc-200 sm:text-sm">Firmware tamper signal</p>
+              <p class="mt-1 font-mono text-[10px] text-zinc-500">trusted checksum comparison</p>
+            </article>
+            <article class="metric rounded-2xl p-4 sm:p-5">
+              <p class="font-mono text-3xl font-medium tracking-tight text-orange-200 sm:text-4xl">&lt; 2 sec</p>
+              <p class="mt-2 text-xs font-bold text-zinc-200 sm:text-sm">ONNX hot reload</p>
+              <p class="mt-1 font-mono text-[10px] text-zinc-500">without dropping connections</p>
+            </article>
+          </div>
+          <p class="mx-auto mt-4 max-w-4xl text-center text-[10px] leading-5 text-zinc-600">
+            Prototype and local-demo measurements, not production guarantees. Results depend on the workload and configuration; firmware checks require a trusted reference checksum.
+          </p>
+        </div>
+      </section>
+
+      <section id="architecture" class="px-5 py-24 sm:px-8">
+        <div class="mx-auto max-w-7xl">
+          <div class="max-w-2xl">
+            <p class="eyebrow">The system, end to end</p>
+            <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">A closed loop.<br><span class="text-zinc-500">A human stays in control.</span></h2>
+            <p class="mt-5 max-w-xl text-sm leading-7 text-zinc-400">
+              Four composable stages connect kernel signals to edge policy. Each stage reports its own health; unavailable components are not presented as active protection.
+            </p>
+          </div>
+          <div class="mt-12 grid gap-4 md:grid-cols-2">
+            <article class="stage glass rounded-3xl p-6 sm:p-8">
+              <div class="flex items-start justify-between">
+                <span class="stage-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4.5 6v5.5c0 4.7 3.2 7.8 7.5 9.5 4.3-1.7 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                </span>
+                <span class="stage-number">01 / KERNEL</span>
+              </div>
+              <h3 class="mt-6 text-xl font-extrabold">Linux eBPF LSM &amp; Ring Buffers</h3>
+              <p class="mt-3 text-sm leading-7 text-zinc-400">Observes selected kernel events and can deny configured operations with <code class="rounded bg-white/5 px-1.5 py-0.5 font-mono text-orange-200">-EPERM</code>—without issuing a process-wide <code class="font-mono text-zinc-300">SIGKILL</code> that can drop active users.</p>
+              <p class="mt-4 border-t border-white/[.07] pt-4 text-xs leading-6 text-zinc-500">Operation-level prevention is not arbitrary memory rollback. Hook availability and privileges depend on the host kernel.</p>
+            </article>
+            <article class="stage glass rounded-3xl p-6 sm:p-8">
+              <div class="flex items-start justify-between">
+                <span class="stage-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.6"><path d="M12 3v3m0 12v3M4.2 6.2l2.1 2.1m11.4 7.4 2.1 2.1M3 12h3m12 0h3M4.2 17.8l2.1-2.1m11.4-7.4 2.1-2.1"/><circle cx="12" cy="12" r="4"/></svg>
+                </span>
+                <span class="stage-number">02 / AGENT</span>
+              </div>
+              <h3 class="mt-6 text-xl font-extrabold">Rust Healing Agent + <code class="font-mono text-orange-200">moka</code></h3>
+              <p class="mt-3 text-sm leading-7 text-zinc-400">Consumes kernel alerts, maintains a concurrent, process-local Rust RAM cache for short-lived session data, and can push live quarantine rules to the edge.</p>
+              <p class="mt-4 border-t border-white/[.07] pt-4 text-xs leading-6 text-zinc-500">The in-memory cache is not durable storage or a guarantee of session survival after host failure.</p>
+            </article>
+            <article class="stage glass rounded-3xl p-6 sm:p-8">
+              <div class="flex items-start justify-between">
+                <span class="stage-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 12h5M8 15h8"/></svg>
+                </span>
+                <span class="stage-number">03 / EDGE</span>
+              </div>
+              <h3 class="mt-6 text-xl font-extrabold">Envoy Proxy + WebAssembly</h3>
+              <p class="mt-3 text-sm leading-7 text-zinc-400">Wraps legacy apps and AI inbox agents with Envoy and <code class="font-mono text-orange-200">proxy-wasm</code>, avoiding target application code changes. The filter polls live rules every second to block or quarantine suspicious <code class="font-mono text-zinc-300">/ai</code> traffic without proxy restarts.</p>
+              <p class="mt-4 border-t border-white/[.07] pt-4 text-xs leading-6 text-zinc-500">Traffic handling depends on the configured Envoy route and validated policy snapshot.</p>
+            </article>
+            <article class="stage glass rounded-3xl p-6 sm:p-8">
+              <div class="flex items-start justify-between">
+                <span class="stage-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" stroke="currentColor" stroke-width="1.6"><path d="M4 18V6m0 12h16"/><path d="m7 15 3-4 3 2 5-6"/></svg>
+                </span>
+                <span class="stage-number">04 / LOCAL ML</span>
+              </div>
+              <h3 class="mt-6 text-xl font-extrabold">Hot-Reloadable Local ONNX Watchdog</h3>
+              <p class="mt-3 text-sm leading-7 text-zinc-400">Scores behavioral anomalies and potential third-party vendor drift locally, without cloud inference. Validated <code class="font-mono text-orange-200">.onnx</code> models can be atomically swapped while existing inferences finish on the previous session.</p>
+              <p class="mt-4 border-t border-white/[.07] pt-4 text-xs leading-6 text-zinc-500">Local inference is not a detection guarantee; model quality depends on reviewed, representative baselines.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="demo" class="px-5 py-24 sm:px-8">
+        <div class="mx-auto max-w-6xl">
+          <div class="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+            <div>
+              <p class="eyebrow">See the prototype in motion</p>
+              <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">90 seconds. One live loop.</h2>
+            </div>
+            <p class="max-w-sm text-sm leading-6 text-zinc-500">A concise walkthrough of the signal, the decision, and the operator view—from local detection to edge response.</p>
+          </div>
+          <div class="video-frame rounded-[1.6rem] p-[1px]">
+            <div class="overflow-hidden rounded-[1.55rem] bg-[#09080c]">
+              <div class="relative aspect-video">
+                <!-- Replace YOUR_YOUTUBE_VIDEO_ID with the Unlisted YouTube video ID. -->
+                <iframe
+                  class="absolute inset-0 h-full w-full"
+                  src="https://www.youtube.com/embed/YOUR_YOUTUBE_VIDEO_ID"
+                  title="Revivor 90-second live demo"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+          <p class="mt-4 text-center font-mono text-[10px] tracking-wide text-zinc-600">DEMO VIDEO · UNLISTED YOUTUBE EMBED</p>
+        </div>
+      </section>
+
+      <section id="dashboard" class="px-5 py-24 sm:px-8">
+        <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center">
+          <div>
+            <p class="eyebrow">Afternoon Audit Dashboard</p>
+            <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">Security evidence<br>people can use.</h2>
+            <p class="mt-5 text-sm leading-7 text-zinc-400">A browser-based audit experience designed to make results legible to non-technical teams—not just security specialists.</p>
+            <ul class="mt-8 space-y-4 text-sm text-zinc-300">
+              <li class="flex gap-3"><span class="mt-1 text-orange-300" aria-hidden="true">✦</span><span>Non-technical browser audits with clear scope and plain-language findings.</span></li>
+              <li class="flex gap-3"><span class="mt-1 text-orange-300" aria-hidden="true">✦</span><span>Printable HTML and PDF compliance reports for review and follow-up.</span></li>
+              <li class="flex gap-3"><span class="mt-1 text-orange-300" aria-hidden="true">✦</span><span>Local Web Crypto firmware verification; selected files are hashed in the browser, not uploaded.</span></li>
+            </ul>
+            <a href="https://github.com/Zezanderson98/revivor" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center gap-2 text-sm font-extrabold text-orange-200 transition hover:text-orange-100">Explore the project <span aria-hidden="true">↗</span></a>
+          </div>
+          <figure class="dashboard-frame rounded-2xl p-1.5 sm:rounded-3xl sm:p-2">
+            <div class="overflow-hidden rounded-xl bg-[#09080c] sm:rounded-2xl">
+              <img src="./dashboard-audit.png" alt="Revivor Afternoon Audit Dashboard showing a local security and drift audit report" loading="lazy" width="1349" height="1983">
+            </div>
+            <figcaption class="px-3 py-3 text-center font-mono text-[10px] text-zinc-400">LOCAL AUDIT DASHBOARD · PROTOTYPE PREVIEW</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="roadmap" class="px-5 py-24 sm:px-8">
+        <div class="mx-auto max-w-7xl">
+          <div class="max-w-3xl">
+            <p class="eyebrow">A 12-month engineering &amp; pilot plan</p>
+            <h2 class="mt-4 text-3xl font-extrabold tracking-tight sm:text-5xl">Prove it. Harden it.<br><span class="text-zinc-500">Then earn the right to scale.</span></h2>
+            <p class="mt-5 text-sm leading-7 text-zinc-400">A staged plan for a scoped pilot in Nigeria and a community-ready project built on transparent evidence, explicit safety boundaries, and measured outcomes.</p>
+          </div>
+
+          <section class="roadmap-quarter" aria-labelledby="q1-title">
+            <div class="mb-7">
+              <p class="eyebrow">Months 1–3</p>
+              <h3 id="q1-title" class="mt-2 text-2xl font-extrabold">Quarter 1 — Pilot Readiness and Safe Operation</h3>
+              <p class="mt-2 max-w-3xl text-sm leading-6 text-zinc-400">Outcome: A scoped, observable pilot with Nigerian partner organizations—not premature general availability.</p>
+            </div>
+            <div class="grid gap-4 lg:grid-cols-3">
+              <article class="month-card rounded-2xl p-5 sm:p-6">
+                <p class="stage-number">MONTH 01</p>
+                <h4 class="mt-3 text-lg font-extrabold">Month 1 — Define the Supported Use Case and Safety Contract</h4>
+                <ul>
+                  <li>I will select one or two staging deployments with pilot partners in Nigeria (such as an early-stage startup or local clinic) and document the application, host, kernel, Envoy topology, data classification, and operator expectations for each.</li>
+                  <li>I will write a formal threat model and trust boundaries defining what Revivor can observe, what it can deny, what it cannot recover, and what happens if each component fails.</li>
+                  <li>I will define a strict telemetry schema that excludes request bodies, credentials, patient or customer identifiers, raw command lines, and unnecessary sensitive fields by default.</li>
+                  <li>I will establish baseline measurements before making public performance claims: latency percentiles with and without Envoy, agent CPU and memory overhead, event loss and restart behavior, false alerts per host-hour, and degraded behavior when eBPF, ONNX, or Envoy is unavailable.</li>
+                  <li>I will publish a kernel and distribution compatibility matrix marking each combination as tested, untested, or unsupported.</li>
+                </ul>
+                <p class="exit-gate mt-5 rounded-r-lg px-4 py-3 text-xs leading-6"><strong class="text-orange-200">Exit gate:</strong> Pilot partners approve the data and operational boundaries; I publish an initial support matrix and measurable test plan.</p>
+              </article>
+              <article class="month-card rounded-2xl p-5 sm:p-6">
+                <p class="stage-number">MONTH 02</p>
+                <h4 class="mt-3 text-lg font-extrabold">Month 2 — Secure Local Control and Predictable Deployment</h4>
+                <ul>
+                  <li>I will keep management APIs bound to loopback by default and implement Unix Domain Sockets with Linux <code class="font-mono text-orange-200">SO_PEERCRED</code> and explicit UID authorization for local privileged control.</li>
+                  <li>I will add request validation, authorization tests, audit logging for policy changes, and rate/size limits to all management endpoints.</li>
+                  <li>I will package the supported deployment with a <code class="font-mono text-orange-200">systemd</code> unit, least-privilege configuration, explicit Linux capability requirements, and clean uninstall instructions.</li>
+                  <li>I will ensure missing kernel features or failed model loads explicitly show <code class="font-mono text-orange-200">unavailable</code> or <code class="font-mono text-orange-200">degraded</code> on the dashboard—never implying protection is active when it is not—and add configuration validation plus a dry-run mode for policy changes.</li>
+                </ul>
+                <p class="exit-gate mt-5 rounded-r-lg px-4 py-3 text-xs leading-6"><strong class="text-orange-200">Exit gate:</strong> Clean install, upgrade, restart, and uninstall work reliably on the selected pilot image; management endpoints are strictly contained within their documented trust boundary.</p>
+              </article>
+              <article class="month-card rounded-2xl p-5 sm:p-6">
+                <p class="stage-number">MONTH 03</p>
+                <h4 class="mt-3 text-lg font-extrabold">Month 3 — Run a Detection-Only Staging Pilot</h4>
+                <ul>
+                  <li>I will deploy Revivor to partner staging systems in Nigeria with active enforcement disabled except for explicitly approved test rules.</li>
+                  <li>I will collect only the agreed, minimized telemetry and gather hands-on feedback from both technical engineers and non-technical staff operators.</li>
+                  <li>I will exercise failure and recovery scenarios: agent restart, Envoy restart, model unavailable, eBPF unsupported, and rules service unavailable.</li>
+                  <li>I will refine the audit report so it clearly distinguishes controlled test results from measured production protection, and publish a transparent pilot findings report covering limitations, false positives, event loss, latency, and operator feedback.</li>
+                </ul>
+                <p class="exit-gate mt-5 rounded-r-lg px-4 py-3 text-xs leading-6"><strong class="text-orange-200">Exit gate:</strong> Zero unresolved critical safety issues; failure behavior is documented and repeatable enough to justify Phase 2.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="roadmap-quarter" aria-labelledby="q2-title">
+            <div class="mb-7">
+              <p class="eyebrow">Months 4–6</p>
+              <h3 id="q2-title" class="mt-2 text-2xl font-extrabold">Quarter 2 — Portability, Resilience, and Release Engineering</h3>
+              <p class="mt-2 max-w-3xl text-sm leading-6 text-zinc-400">Outcome: A reproducible, signed release for a tested platform set.</p>
+            </div>
+            <div class="grid gap-4 lg:grid-cols-3">
+              <article class="month-card rounded-2xl p-5 sm:p-6">
+                <p class="stage-number">MONTH 04</p>
+                <h4 class="mt-3 text-lg font-extrabold">Month 4 — eBPF CO-RE and a Verified Compatibility Matrix</h4>
+                <ul>
+                  <li>I will convert the eBPF sensor to a reproducible CO-RE (Compile Once – Run Everywhere) build and test workflow using Clang/LLVM and <code class="font-mono text-orange-200">libbpf-rs</code>.</li>
+                  <li>I will evaluate BTFHub archives for kernels lacking built-in BTF, documenting provenance, coverage, and explicit fallback diagnostics when LSM attachment fails.</li>
+                  <li>I will test actual LSM hooks and kernel configurations across named Linux distributions—scoping <code class="font-mono text-orange-200">x86_64</code> first with <code class="font-mono text-orange-200">aarch64</code> as a separately tested target—and bundle the eBPF bytecode cleanly inside the agent binary.</li>
+                </ul>
+                <p class="exit-gate mt-5 rounded-r-lg px-4 py-3 text-xs leading-6"><strong class="text-orange-200">Exit gate:</strong> Every platform marked "supported" passes automated install, attach, health, and removal tests in CI/QEMU; untested platforms are clearly labeled unsupported or best-effort.</p>
+              </article>
+              <article class="month-card rounded-2xl p-5 sm:p-6">
+                <p class="stage-number">MONTH 05</p>
+                <h4 class="mt-3 text-lg font-extrabold">Month 5 — Resilience Without Overpromising Arbitrary Rollback</h4>
+                <ul>
+                  <li>I will enforce LSM denials strictly as operation-level prevention (<code class="font-mono text-orange-200">-EPERM</code>), documenting which operations can be blocked and what side effects may already have occurred rather than claiming arbitrary memory rollback.</li>
+                  <li>I will add agent supervision, bounded ring-buffer queues, backpressure handling, event-loss counters, and graceful degradation under traffic spikes.</li>
+                  <li>I will test Envoy policy updates against invalid rules, stale snapshots, and agent unavailability, keeping durable session state in the application's supported store rather than treating the in-process <code class="font-mono text-orange-200">moka</code> cache as host-failure-proof storage.</li>
+                </ul>
+                <p class="exit-gate mt-5 rounded-r-lg px-4 py-3 text-xs leading-6"><strong class="text-orange-200">Exit gate:</strong> Failure cases are observable and recoverable, and documented guarantees match actual runtime behavior.</p>
+              </article>
+              <article class="month-card rounded-2xl p-5 sm:p-6">
+                <p class="stage-number">MONTH 06</p>
+                <h4 class="mt-3 text-lg font-extrabold">Month 6 — Reproducible, Signed Release Candidate</h4>
+                <ul>
+                  <li>I will produce versioned release artifacts with SHA-256 hashes, upgrade notes, and rollback instructions, alongside a Software Bill of Materials (SBOM via Syft) and SLSA build provenance.</li>
+                  <li>I will sign release artifacts with Sigstore/Cosign and verify signatures automatically during installation and updates.</li>
+                  <li>I will publish a formal vulnerability disclosure process (<code class="font-mono text-orange-200">SECURITY.md</code>) and conduct an external security design review of the privileged agent, eBPF loading path, and control APIs.</li>
+                </ul>
+                <p class="exit-gate mt-5 rounded-r-lg px-4 py-3 text-xs leading-6"><strong class="text-orange-200">Exit gate:</strong> A clean environment verifies release signatures and provenance, and both rollback and failed-update recovery are tested end-to-end.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="roadmap-quarter" aria-labelledby="q3-title">
+            <div class="mb-7">
+              <p class="eyebrow">Months 7–9</p>
+              <h3 id="q3-title" class="mt-2 text-2xl font-extrabold">Quarter 3 — Evaluated ML and Privacy-Preserving Collaboration</h3>
+              <p class="mt-2 max-w-3xl text-sm leading-6 text-zinc-400">Outcome: Evidence-backed anomaly detection with human-reviewed governance.</p>
+            </div>
+            <div class="grid gap-4 lg:grid-cols-3">
+              <article class="month-card rounded-2xl p-5 sm:p-6">
+                <p class="stage-number">MONTH 07</p>
+                <h4 class="mt-3 text-lg font-extrabold">Month 7 — Establish a Human-Reviewed Baseline Process</h4>
+                <ul>
+                  <li>I will version the feature schema and baseline data format, rejecting unexpected fields, invalid values, and oversized inputs.</li>
+                  <li>I will build a structured human-review workflow recording who approved each dataset, when, under which schema, and for what deployment profile.</li>
+                  <li>I will benchmark the ONNX baseline-distance model against simple deterministic rules and a "no-model" baseline on separated training and evaluation datasets—keeping model-generated actions in alert-only mode until proven on representative pilot data.</li>
+                </ul>
+                <p class="exit-gate mt-5 rounded-r-lg px-4 py-3 text-xs leading-6"><strong class="text-orange-200">Exit gate:</strong> A repeatable evaluation report documents data provenance, limitations, false-positive rates, and model-versus-rule performance.</p>
+              </article>
+              <article class="month-card rounded-2xl p-5 sm:p-6">
+                <p class="stage-number">MONTH 08</p>
+                <h4 class="mt-3 text-lg font-extrabold">Month 8 — Secure Model and Rule Promotion</h4>
+                <ul>
+                  <li>I will enforce authenticated, authorized promotion for all ONNX models and Envoy rules, verifying cryptographic signatures (Cosign) and schema compatibility before loading while preserving the active model if validation fails.</li>
+                  <li>I will implement version pinning, rollback, and revocation metadata (inspired by The Update Framework / TUF) and start with a private pilot release channel rather than pushing unreviewed community rules directly to production.</li>
+                </ul>
+                <p class="exit-gate mt-5 rounded-r-lg px-4 py-3 text-xs leading-6"><strong class="text-orange-200">Exit gate:</strong> Invalid, incompatible, revoked, or stale artifacts cannot replace the active model or policy; rollback is verified.</p>
+              </article>
+              <article class="month-card rounded-2xl p-5 sm:p-6">
+                <p class="stage-number">MONTH 09</p>
+                <h4 class="mt-3 text-lg font-extrabold">Month 9 — Privacy Audit and Enforcement Go/No-Go Decision</h4>
+                <ul>
+                  <li>I will audit all telemetry fields for re-identification and sensitive-data risks, publishing explicit retention, deletion, consent, and opt-in sharing rules aligned with privacy best practices and NDPR.</li>
+                  <li>I will test canary policies and models in staging with mandatory operator review, deciding based on empirical evidence whether model-driven quarantine is ready for a narrowly scoped pilot or should remain alert-only.</li>
+                  <li>I will produce a transparent pilot report separating observations, detections, blocked actions, and untested scenarios without making inflated "automatic immunity" claims.</li>
+                </ul>
+                <p class="exit-gate mt-5 rounded-r-lg px-4 py-3 text-xs leading-6"><strong class="text-orange-200">Exit gate:</strong> Explicit partner approval for any shared telemetry, documented model limitations, and an evidence-backed enforcement decision.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="roadmap-quarter" aria-labelledby="q4-title">
+            <div class="mb-7">
+              <p class="eyebrow">Months 10–12</p>
+              <h3 id="q4-title" class="mt-2 text-2xl font-extrabold">Quarter 4 — Integrations, Independent Review, and Launch Decision</h3>
+              <p class="mt-2 max-w-3xl text-sm leading-6 text-zinc-400">Outcome: A defensible, community-governed release backed by reproducible benchmarks.</p>
+            </div>
+            <div class="grid gap-4 lg:grid-cols-3">
+              <article class="month-card rounded-2xl p-5 sm:p-6">
+                <p class="stage-number">MONTH 10</p>
+                <h4 class="mt-3 text-lg font-extrabold">Month 10 — One High-Demand Integration &amp; Reproducible Benchmarks</h4>
+                <ul>
+                  <li>I will build and harden one flagship integration chosen directly by pilot partner demand (such as a documented Envoy deployment template or a tested Kubernetes DaemonSet) rather than overcommitting to multiple platforms at once.</li>
+                  <li>I will publish a version-controlled benchmark suite documenting exact hardware, kernel, workload, latency percentiles, and resource overhead with statistical confidence intervals.</li>
+                </ul>
+                <p class="exit-gate mt-5 rounded-r-lg px-4 py-3 text-xs leading-6"><strong class="text-orange-200">Exit gate:</strong> The chosen integration passes end-to-end tests within its documented operational boundary, and benchmarks are independently reproducible.</p>
+              </article>
+              <article class="month-card rounded-2xl p-5 sm:p-6">
+                <p class="stage-number">MONTH 11</p>
+                <h4 class="mt-3 text-lg font-extrabold">Month 11 — Independent Security Review and Operational Readiness</h4>
+                <ul>
+                  <li>I will complete an independent security audit and track every finding to remediation.</li>
+                  <li>I will test upgrade, rollback, uninstall, service restart, and unsupported-kernel behavior from a non-author operator's perspective, confirming dashboards clearly distinguish <code class="font-mono text-orange-200">observed</code>, <code class="font-mono text-orange-200">alerted</code>, <code class="font-mono text-orange-200">blocked</code>, and <code class="font-mono text-orange-200">unavailable</code> states.</li>
+                  <li>I will finalize operator documentation, incident response runbooks, and transparent pilot findings including negative results and limitations.</li>
+                </ul>
+                <p class="exit-gate mt-5 rounded-r-lg px-4 py-3 text-xs leading-6"><strong class="text-orange-200">Exit gate:</strong> Zero unresolved critical or high findings blocking the supported use case; operations documentation verified by an independent reviewer.</p>
+              </article>
+              <article class="month-card rounded-2xl p-5 sm:p-6">
+                <p class="stage-number">MONTH 12</p>
+                <h4 class="mt-3 text-lg font-extrabold">Month 12 — Open Governance and Formal Go/No-Go Review</h4>
+                <ul>
+                  <li>I will publish maintainer responsibilities, contribution guidelines, release cadence, supported-version policies, and security response SLAs.</li>
+                  <li>If a shared baseline/rule registry is justified by pilot evidence, I will launch a limited, opt-in preview protected by human review, cryptographic signing, revocation, and rollback.</li>
+                  <li>I will hold a formal Go/No-Go review against the compatibility matrix, security audit findings, reliability evidence, and maintenance capacity to select either a limited production release for the tested profile or an extended pilot with named gaps.</li>
+                </ul>
+                <p class="exit-gate mt-5 rounded-r-lg px-4 py-3 text-xs leading-6"><strong class="text-orange-200">Exit gate:</strong> Every public claim is backed by measured evidence, and the release scope is sustainably maintainable by the open-source community.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="about" class="px-5 pb-24 pt-16 sm:px-8">
+        <div class="glass mx-auto max-w-5xl rounded-3xl p-7 sm:p-10">
+          <p class="eyebrow">Why this work matters</p>
+          <div class="mt-4 grid gap-8 md:grid-cols-[1fr_auto] md:items-end">
+            <div>
+              <h2 class="max-w-2xl text-2xl font-extrabold tracking-tight sm:text-4xl">Build practical security with the people who need it.</h2>
+              <p class="mt-4 max-w-2xl text-sm leading-7 text-zinc-400">I’m building Revivor in Nigeria for small organizations that deserve useful security tools, understandable evidence, and a voice in how those tools are designed. My goal is to learn with local partners and build something that can serve teams across West Africa.</p>
+            </div>
+            <a href="https://github.com/Zezanderson98/revivor" target="_blank" rel="noopener noreferrer" class="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-orange-200/20 bg-orange-300/[.07] px-5 text-sm font-extrabold text-orange-100 transition hover:bg-orange-300/[.13]">Open-source project <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/[.07] px-5 py-8 sm:px-8">
+      <div class="mx-auto flex max-w-7xl flex-col gap-3 text-xs text-zinc-600 sm:flex-row sm:items-center sm:justify-between">
+        <p>© <span id="year">2026</span> Anderson · Revivor is open source.</p>
+        <p>Designed for resilience. Built in the open.</p>
+        <a class="text-zinc-400 transition hover:text-white" href="https://github.com/Zezanderson98/revivor" target="_blank" rel="noopener noreferrer">github.com/Zezanderson98/revivor ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById("embers");
+      const context = canvas.getContext("2d", { alpha: true });
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const colors = ["255, 196, 107", "255, 139, 66", "255, 91, 67"];
+      let width = 0;
+      let height = 0;
+      let particles = [];
+      let frame = 0;
+      let pixelRatio = 1;
+
+      const resize = () => {
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 1.7);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * pixelRatio);
+        canvas.height = Math.floor(height * pixelRatio);
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+        const amount = Math.min(115, Math.max(34, Math.round(width / 12)));
+        particles = Array.from({ length: amount }, () => createParticle(true));
+      };
+
+      const createParticle = (scatter = false) => ({
+        x: Math.random() * width,
+        y: scatter ? Math.random() * height : height + 12,
+        radius: .55 + Math.random() * 1.65,
+        speed: .22 + Math.random() * .72,
+        drift: (Math.random() - .5) * .38,
+        alpha: .2 + Math.random() * .65,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        phase: Math.random() * Math.PI * 2,
+        flicker: .012 + Math.random() * .03
+      });
+
+      const draw = () => {
+        context.clearRect(0, 0, width, height);
+        for (const particle of particles) {
+          particle.y -= particle.speed;
+          particle.x += particle.drift + Math.sin(particle.phase) * .18;
+          particle.phase += particle.flicker;
+          if (particle.y < -15 || particle.x < -12 || particle.x > width + 12) {
+            Object.assign(particle, createParticle());
+          }
+          const pulse = .65 + Math.sin(particle.phase) * .35;
+          const alpha = particle.alpha * pulse;
+          context.beginPath();
+          context.fillStyle = `rgba(${particle.color}, ${alpha})`;
+          context.shadowColor = `rgba(${particle.color}, ${alpha})`;
+          context.shadowBlur = particle.radius * 8;
+          context.arc(particle.x, particle.y, particle.radius * pulse, 0, Math.PI * 2);
+          context.fill();
+        }
+        context.shadowBlur = 0;
+        frame = window.requestAnimationFrame(draw);
+      };
+
+      const stop = () => {
+        if (frame) window.cancelAnimationFrame(frame);
+        context.clearRect(0, 0, width, height);
+      };
+      const start = () => {
+        stop();
+        if (!reducedMotion.matches) draw();
+      };
+
+      resize();
+      start();
+      window.addEventListener("resize", resize, { passive: true });
+      reducedMotion.addEventListener?.("change", start);
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) stop();
+        else start();
+      });
+
+      const year = document.getElementById("year");
+      if (year) year.textContent = String(new Date().getFullYear());
+    })();
+  </script>
+</body>
+</html>
