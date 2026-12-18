@@ -80,6 +80,22 @@
       background-clip: text;
       -webkit-background-clip: text;
     }
+    .hero-typed::after {
+      content: "";
+      display: inline-block;
+      height: .78em;
+      margin-left: .08em;
+      border-right: .07em solid #ff9a54;
+      opacity: 0;
+      vertical-align: -.04em;
+    }
+    .hero-typed.is-active::after {
+      opacity: 1;
+      animation: hero-caret-blink .8s step-end infinite;
+    }
+    @keyframes hero-caret-blink {
+      50% { opacity: 0; }
+    }
     .hero-glow {
       position: absolute;
       width: min(76vw, 780px);
@@ -227,8 +243,15 @@
               Building resilient open-source security in Nigeria and globally
             </div>
             <p class="mb-3 text-sm font-semibold tracking-[.22em] text-zinc-400 uppercase">Anderson <span class="text-zinc-600">·</span> Nigeria</p>
-            <h1 class="text-balance text-5xl font-extrabold leading-[1.04] tracking-[-.055em] sm:text-7xl lg:text-[5.8rem]">
-              Keep the signal.<br><span class="ember-text">Keep the session.</span>
+            <h1 class="text-balance text-5xl font-extrabold leading-[1.04] tracking-[-.055em] sm:text-7xl lg:text-[5.8rem]" aria-label="Keep the signal. Keep the session.">
+              <span class="inline-grid">
+                <span class="invisible col-start-1 row-start-1" aria-hidden="true">Keep the signal.</span>
+                <span id="sloganSignal" class="hero-typed col-start-1 row-start-1" aria-hidden="true">Keep the signal.</span>
+              </span><br>
+              <span class="inline-grid">
+                <span class="invisible col-start-1 row-start-1" aria-hidden="true">Keep the session.</span>
+                <span id="sloganSession" class="ember-text hero-typed col-start-1 row-start-1" aria-hidden="true">Keep the session.</span>
+              </span>
             </h1>
             <p class="mx-auto mt-7 max-w-2xl text-lg font-medium leading-8 text-zinc-300 sm:text-xl">
               Systems Architect &amp; Open-Source Security Builder
@@ -661,6 +684,40 @@
       const canvas = document.getElementById("embers");
       const context = canvas.getContext("2d", { alpha: true });
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      const sloganSignal = document.getElementById("sloganSignal");
+      const sloganSession = document.getElementById("sloganSession");
+      if (sloganSignal && sloganSession && !reducedMotion.matches) {
+        const pause = (milliseconds) => new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+        const write = async (element, text) => {
+          element.classList.add("is-active");
+          element.textContent = "";
+          for (let length = 1; length <= text.length; length += 1) {
+            element.textContent = text.slice(0, length);
+            await pause(90);
+          }
+          element.classList.remove("is-active");
+        };
+        const erase = async (element) => {
+          const text = element.textContent;
+          element.classList.add("is-active");
+          for (let length = text.length - 1; length >= 0; length -= 1) {
+            await pause(45);
+            element.textContent = text.slice(0, length);
+          }
+          element.classList.remove("is-active");
+        };
+        const rewriteSlogan = async () => {
+          while (true) {
+            await write(sloganSignal, "Keep the signal.");
+            await write(sloganSession, "Keep the session.");
+            await pause(1500);
+            await erase(sloganSession);
+            await erase(sloganSignal);
+            await pause(500);
+          }
+        };
+        void rewriteSlogan();
+      }
       const colors = ["220, 38, 38", "249, 115, 22", "253, 224, 71"];
       let width = 0;
       let height = 0;
